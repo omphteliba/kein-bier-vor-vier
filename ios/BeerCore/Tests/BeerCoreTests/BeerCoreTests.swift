@@ -22,6 +22,8 @@ final class BeerCoreTests: XCTestCase {
         XCTAssertEqual(germany.country(german: false), "Germany")
         XCTAssertEqual(germany.city(german: false), "Munich")
         XCTAssertEqual(spot("Asia/Tokyo").shortName(german: false), "Tokyo")
+        XCTAssertEqual(germany.cheers, "Prost!")
+        XCTAssertNil(spot("Asia/Tehran").cheers)
     }
 
     func testSomewhereItIsAlwaysBeerOClock() {

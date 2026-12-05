@@ -46,7 +46,9 @@ def spot(s):
 
 
 def generate():
-    spots = json.loads(SOURCE.read_text(encoding='utf-8'))['spots']
+    data = json.loads(SOURCE.read_text(encoding='utf-8'))
+    spots = data['spots']
+    cheers = ''.join(f'        {q(code)} to {q(word)},\n' for code, word in sorted(data['cheers'].items()))
     english = ''.join(
         f"        {q(s['zone'])} to EnglishName({q(s['cityEn'])}"
         + (f", {q(s['shortEn'])}" if 'shortEn' in s else '') + '),\n'
@@ -73,6 +75,10 @@ object BeerSpots {{
     /** English names of brewery towns where they differ from the German ones. */
     val ENGLISH_TOWNS: Map<String, String> = mapOf(
 {english_towns}    )
+
+    /** How people toast in each country, by ISO code; missing where there's no common toast. */
+    val CHEERS: Map<String, String> = mapOf(
+{cheers}    )
 }}
 '''
 

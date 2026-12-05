@@ -1,5 +1,32 @@
 {
-  "_comment": "Places and breweries for both apps. A small selection, no claim to completeness. Edit here, then run tools/make_spots.py. Sources: docs/beer-sources.md",
+  "_comment": "Places and breweries for both apps. A small selection, no claim to completeness. Edit here, then run tools/make_spots.py. \"cheers\" is how people toast in each country, by ISO code; countries without a common toast are left out. Sources: docs/beer-sources.md",
+  "cheers": {
+    "AR": "¡Salud!",
+    "AS": "Manuia!",
+    "AU": "Cheers!",
+    "BE": "Santé! · Schol!",
+    "BR": "Saúde!",
+    "CA": "Cheers! · Santé!",
+    "CN": "Gānbēi! · 干杯",
+    "CV": "Saúde!",
+    "DE": "Prost!",
+    "FJ": "Bula!",
+    "FR": "Santé!",
+    "GR": "Yamas! · Γειά μας",
+    "IE": "Sláinte!",
+    "IS": "Skál!",
+    "JP": "Kanpai! · 乾杯",
+    "KE": "Afya!",
+    "MX": "¡Salud!",
+    "NC": "Santé!",
+    "NZ": "Cheers!",
+    "PF": "Manuia!",
+    "PT": "Saúde!",
+    "RU": "Za zdorovye! · За здоровье",
+    "TH": "Chon kaew! · ชนแก้ว",
+    "US": "Cheers!",
+    "VE": "¡Salud!"
+  },
   "spots": [
     {
       "city": "Kiritimati",

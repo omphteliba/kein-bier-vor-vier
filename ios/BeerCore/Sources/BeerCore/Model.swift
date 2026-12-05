@@ -55,6 +55,9 @@ public struct BeerSpot: Codable, Hashable, Sendable, Identifiable {
     public var timeZone: TimeZone { TimeZone(identifier: zone)! }
     public var location: GeoPoint { GeoPoint(lat: lat, lon: lon) }
 
+    /// How people toast here ("Prost!", "Sláinte!"), or nil where there's no common toast.
+    public var cheers: String? { BeerSpots.cheers[country] }
+
     /// The country's flag emoji, built from regional indicator symbols.
     public var flag: String {
         country.uppercased().unicodeScalars
@@ -128,10 +131,19 @@ public enum Edition: Int, CaseIterable, Sendable {
 
 /// Every place, from data/spots.json.
 public enum BeerSpots {
-    public static let all: [BeerSpot] = {
-        struct File: Decodable { let spots: [BeerSpot] }
+    private struct File: Decodable {
+        let spots: [BeerSpot]
+        let cheers: [String: String]
+    }
+
+    private static let file: File = {
         let url = Bundle.module.url(forResource: "spots", withExtension: "json")!
         // swiftlint:disable:next force_try
-        return try! JSONDecoder().decode(File.self, from: Data(contentsOf: url)).spots
+        return try! JSONDecoder().decode(File.self, from: Data(contentsOf: url))
     }()
+
+    public static let all: [BeerSpot] = file.spots
+
+    /// How people toast in each country, by ISO code.
+    public static let cheers: [String: String] = file.cheers
 }

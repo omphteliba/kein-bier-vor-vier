@@ -393,4 +393,33 @@ object BeerSpots {
         "München" to "Munich",
         "Nürnberg" to "Nuremberg",
     )
+
+    /** How people toast in each country, by ISO code; missing where there's no common toast. */
+    val CHEERS: Map<String, String> = mapOf(
+        "AR" to "¡Salud!",
+        "AS" to "Manuia!",
+        "AU" to "Cheers!",
+        "BE" to "Santé! · Schol!",
+        "BR" to "Saúde!",
+        "CA" to "Cheers! · Santé!",
+        "CN" to "Gānbēi! · 干杯",
+        "CV" to "Saúde!",
+        "DE" to "Prost!",
+        "FJ" to "Bula!",
+        "FR" to "Santé!",
+        "GR" to "Yamas! · Γειά μας",
+        "IE" to "Sláinte!",
+        "IS" to "Skál!",
+        "JP" to "Kanpai! · 乾杯",
+        "KE" to "Afya!",
+        "MX" to "¡Salud!",
+        "NC" to "Santé!",
+        "NZ" to "Cheers!",
+        "PF" to "Manuia!",
+        "PT" to "Saúde!",
+        "RU" to "Za zdorovye! · За здоровье",
+        "TH" to "Chon kaew! · ชนแก้ว",
+        "US" to "Cheers!",
+        "VE" to "¡Salud!",
+    )
 }

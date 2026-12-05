@@ -309,6 +309,18 @@ private fun GlassCard(status: BeerStatus, edition: Edition, userLocation: GeoPoi
                 letterSpacing = 2.sp,
                 color = InkDeep, // small text on the beer needs the darker grey
             )
+            current.spot.cheers?.let { cheers ->
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "🍻 $cheers",
+                    modifier = Modifier.semantics { contentDescription = cheers },
+                    fontFamily = Aleo,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Ink,
+                    textAlign = TextAlign.Center,
+                )
+            }
             Spacer(Modifier.height(14.dp))
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),

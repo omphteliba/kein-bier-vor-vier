@@ -133,6 +133,10 @@ button { font: inherit; color: inherit; }
   margin-top: 4px; font-size: .9rem; font-weight: 600;
   letter-spacing: .14em; text-transform: uppercase; color: var(--ink-deep);
 }
+.cheers {
+  margin-top: 6px; font-family: var(--serif); font-weight: 700;
+  font-size: 1.15rem; color: var(--ink);
+}
 
 .pills, .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
 .pill, .chip {

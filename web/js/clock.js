@@ -154,6 +154,7 @@ export function loadSpots(json) {
     cityEn: s.cityEn ?? s.city,
     zone: s.zone,
     country: s.country,
+    cheers: json.cheers?.[s.country] ?? null,
     lat: s.lat,
     lon: s.lon,
     breweries: s.breweries.map((b) => ({

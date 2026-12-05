@@ -82,6 +82,10 @@ data class BeerSpot(
         Locale.Builder().setRegion(countryCode).build()
             .getDisplayCountry(if (locale.isGerman()) Locale.GERMAN else Locale.ENGLISH)
 
+    /** How people toast here ("Prost!", "Sláinte!"), or null where there's no common toast. */
+    val cheers: String?
+        get() = BeerSpots.CHEERS[countryCode]
+
     /** The country's flag emoji, built from regional indicator symbols. */
     val flag: String
         get() = countryCode.uppercase().map { Character.toChars(0x1F1E6 + (it - 'A')).concatToString() }.joinToString("")

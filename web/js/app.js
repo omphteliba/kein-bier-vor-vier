@@ -193,6 +193,7 @@ function renderGlass(s, ed, L, T) {
       bubbles(),
       h('h2', { class: 'place' }, link(mapsUrl(spot, brewery), { title: T.showOnMap }, placeName)),
       h('p', { class: 'country' }, country),
+      spot.cheers ? h('p', { class: 'cheers' }, h('span', { 'aria-hidden': 'true' }, '🍻 '), spot.cheers) : null,
       h('div', { class: 'pills' },
         h('span', { class: 'pill' }, h('span', { 'aria-hidden': 'true' }, '⏱'), T.since(cur.minutesIn)),
         distancePill,

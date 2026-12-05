@@ -28,6 +28,14 @@ class BeerClockTest {
     }
 
     @Test
+    fun `cheers belong to countries we have spots in`() {
+        assertEquals("Prost!", berlin.cheers)
+        assertEquals(null, BeerSpots.ALL.first { it.countryCode == "IR" }.cheers)
+        val countries = BeerSpots.ALL.map { it.countryCode }.toSet()
+        BeerSpots.CHEERS.keys.forEach { assertTrue(it in countries, it) }
+    }
+
+    @Test
     fun `every short name fits a small complication`() {
         for (locale in listOf(Locale.GERMAN, Locale.ENGLISH)) {
             BeerSpots.ALL.forEach {

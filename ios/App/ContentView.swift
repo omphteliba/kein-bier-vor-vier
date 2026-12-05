@@ -74,6 +74,13 @@ private struct GlassCard: View {
                         .font(.subheadline.weight(.semibold))
                         .tracking(2)
                         .foregroundStyle(Color.inkDeep)
+                    if let cheers = current.spot.cheers {
+                        Text(verbatim: "🍻 \(cheers)")
+                            .font(.aleo(19, .bold, relativeTo: .title3))
+                            .multilineTextAlignment(.center)
+                            .accessibilityLabel(cheers)
+                            .padding(.top, 2)
+                    }
                     HStack(spacing: 8) {
                         ForEach(sinceAndDistance(current, from: user), id: \.self) { Pill(text: $0) }
                     }
