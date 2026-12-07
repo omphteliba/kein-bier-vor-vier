@@ -1,7 +1,7 @@
 # Brauereiauswahl – Quellen
 
 Recherchiert im November 2026. Eine kleine Auswahl großer und kleiner Brauereien, ohne Anspruch auf Vollständigkeit; pro Ort wechseln sie sich täglich ab. Biere und Bierstile nennt die App bewusst nicht mehr, dafür gibt es pro Brauerei einen Link zu Untappd.
-Die Daten stehen in [`core/.../BeerSpots.kt`](../core/src/main/kotlin/de/keinbiervorvier/core/BeerSpots.kt).
+Die Daten stehen in [`data/spots.json`](../data/spots.json); danach `python tools/make_spots.py` laufen lassen.
 
 ## Deutschland
 
@@ -66,3 +66,18 @@ Die Daten stehen in [`core/.../BeerSpots.kt`](../core/src/main/kotlin/de/keinbie
 - **Goose Island, Golden Road, Kona, Four Peaks** gehören zu AB InBev und sind nicht mehr dabei.
 - Bestätigt: Ikale (Tonga Breweries, [Matangi Tonga](https://matangitonga.to/2015/07/28/ikale-lager-new-beer-tonga)), Number One ([Wikipedia](https://fr.wikipedia.org/wiki/Grande_brasserie_de_Nouvelle-Cal%C3%A9donie)), Especial (Melo Abreu, [BeerAdvocate](https://www.beeradvocate.com/beer/profile/6748/12723/)).
 - Die übrigen traditionellen Biere (Tooheys, Singha, Tusker, …) sind bekannte Marken und nicht einzeln belegt.
+
+## Neue Brauereien finden
+
+[`tools/suggest_breweries.py`](../tools/suggest_breweries.py) fragt für jeden Ort Brauereien im Umkreis bei [Wikidata](https://www.wikidata.org/) ab und gibt eine Vorschlagsliste aus, mit Ort, Lage, Website und Wikidata-Link. Ausgewählt wird weiter von Hand; was in die App kommt, bekommt hier eine Zeile mit Quelle.
+
+```
+python tools/suggest_breweries.py --empty --radius 300   # Orte ohne Brauerei
+python tools/suggest_breweries.py --spot Tokyo --out vorschlaege.md
+```
+
+Wikidata steht unter CC0, die Daten dürfen also ohne Bedingungen übernommen werden. Wikidata ist aber lückenhaft: Viele kleine Brauereien fehlen, manche Einträge sind veraltet, und denkmalgeschützte Brauereigebäude filtert das Skript aus (dabei kann auch eine aktive Brauerei wegfallen). Vor dem Übernehmen also kurz prüfen, ob die Brauerei noch braut.
+
+Weitere freie Quellen:
+- [Open Brewery DB](https://www.openbrewerydb.org/) (MIT-Lizenz, vor allem USA, Kanada, Australien, Neuseeland). Bei Übernahme den Copyright-Hinweis der Open Brewery DB hier und in der App nennen.
+- Wikipedia-Brauereilisten (CC BY-SA 4.0) nur zum Nachschlagen; ganze Listen daraus nicht übernehmen.
